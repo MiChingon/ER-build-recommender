@@ -15,3 +15,8 @@ export function trackPdfDownload(startingClass: string): void {
   if (!measurementId) return;
   window.gtag?.("event", "pdf_download", { starting_class: startingClass });
 }
+
+export function trackKofiClick(placement: string): void {
+  if (!measurementId) return;
+  window.gtag?.("event", "kofi_click", { placement });
+}

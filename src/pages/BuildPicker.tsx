@@ -33,7 +33,8 @@ import LoadoutDamagePanel from "./components/LoadoutDamagePanel";
 import { Hand, SlotPos } from "../common/types";
 import RecommendationHeader from "./components/RecommendationHeader";
 import { generateBuildPdf } from "../lib/pdf-report";
-import { trackPdfDownload } from "../lib/analytics";
+import { trackKofiClick, trackPdfDownload } from "../lib/analytics";
+import { kofiUrl } from "../lib/support";
 import ClassRanking from "./components/ClassRanking";
 import TargetStatsTable from "./components/TargetStatsTable";
 import AboutPlanner from "./components/AboutPlanner";
@@ -49,6 +50,9 @@ import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
 
 type WeaponSlot = { weapon: Weapon | null; affinity: Affinity };
+
+// Ko-fi page for the support button next to "Download PDF" (null hides it).
+const KOFI_URL = kofiUrl();
 
 const emptySlot = (): WeaponSlot => ({ weapon: null, affinity: "Standard" });
 
@@ -492,6 +496,8 @@ const BuildPicker = () => {
                           }
                         : undefined
                     }
+                    supportUrl={KOFI_URL}
+                    onSupportClick={() => trackKofiClick("recommendation_header")}
                   />
                 </GlassCard>
               </motion.div>
